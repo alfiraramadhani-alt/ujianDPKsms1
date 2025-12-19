@@ -1,0 +1,65 @@
+<html>
+<head>
+<title> UJIAN DPK </title>
+</head>
+<body>
+	<script>
+
+	const harga_buku = 5000;
+	let jumlah_pembeli = parseInt(prompt("Masukkan jumlah pembeli:"));
+	let pendapatan_akhir=0;
+	let diskon_kecil=0;
+	let diskon_besar=0; 
+	
+for (let i = 1; i <= jumlah_pembeli; i++) {
+  let jumlah_buku = parseInt(prompt("Masukkan jumlah buku pembeli ke-" + i + ":"));
+
+  let total_Harga = jumlah_buku * harga_buku;
+  let total_Diskon = 0;
+  let jenis_Diskon = "";
+
+  if (jumlah_buku <= 100) {
+    total_Diskon = 0;
+    jenis_Diskon = "Tidak mendapatkan diskon";
+  } 
+  else if (jumlah_buku <= 200) {
+    let buku1 = 100 * harga_buku * 0.05;
+    let buku2 = (jumlah_buku - 100) * harga_buku * 0.15;
+    total_Diskon = buku1 + buku2;
+    jenis_Diskon = "Diskon kecil";
+	diskon_kecil++;
+  } 
+  else {
+    let buku1 = 100 * harga_buku * 0.07;
+    let buku2 = 100 * harga_buku * 0.15;
+    let buku3 = (jumlah_buku - 200) * harga_buku * 0.27;
+    total_Diskon = buku1 + buku2 + buku3;
+    jenis_Diskon = "Diskon besar";
+	diskon_besar++;
+  }
+
+  let total_Bayar = total_Harga - total_Diskon;
+  
+  console.log ("\n====TABEL TRANSAKSI====");
+
+  console.log("Pembeli ke-" + i);
+  console.log("Jumlah Buku       : " + jumlah_buku);
+  console.log("Total Harga       : Rp. " + total_Harga);
+  console.log("Diskon            : Rp. " + total_Diskon);
+  console.log("Total Pembayaran  : Rp. " + total_Bayar);
+  console.log("Jenis Diskon      : " + jenis_Diskon);
+  
+  pendapatan_akhir += total_Bayar
+}
+	
+	console.log ("\n====REKAPAN====");
+	console.log ("total pendapatan: " +pendapatan_akhir);
+	let rata= Math.floor (pendapatan_akhir / jumlah_pembeli)
+	console.log ("Rata-rata per pembeli: "+ rata);
+	console.log ("Diskon kecil: " + diskon_kecil);
+	console.log ("Diskon besar: " + diskon_besar);
+
+	</script>
+ </body>
+ </html>
+ 
